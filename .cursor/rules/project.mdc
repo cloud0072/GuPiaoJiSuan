@@ -1,0 +1,295 @@
+---
+alwaysApply: true
+---
+# 股票分析工具开发规范
+
+## 项目结构
+
+```
+GuPiaoJiSuan/
+├── src/
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── data_manager.py      # 数据获取和缓存公共类
+│   │   ├── trading_simulator.py # 模拟交易基类
+│   │   └── cache_manager.py     # 缓存管理器
+│   ├── analysis/
+│   │   ├── __init__.py
+│   │   ├── period_analyzer.py   # 周/月/年涨幅分析
+│   │   ├── performance_analyzer.py # 收益率分析
+│   │   └── chart_generator.py   # 图表生成器
+│   ├── strategies/
+│   │   ├── __init__.py
+│   │   └── base_strategy.py     # 交易策略基类
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   ├── logger.py           # 日志工具
+│   │   └── helpers.py          # 通用辅助函数
+│   └── stock_data.py           # 现有的数据获取脚本
+├── data/
+│   ├── akshare/               # akshare数据缓存
+│   ├── cache/                 # 本地缓存
+│   └── results/               # 分析结果
+├── tests/
+│   ├── __init__.py
+│   ├── test_data_manager.py
+│   ├── test_trading_simulator.py
+│   └── test_analysis.py
+├── examples/
+│   ├── basic_analysis.py
+│   ├── trading_simulation.py
+│   └── period_comparison.py
+└── requirements.txt
+```
+
+## 1. 股票数据获取和缓存公共类规范
+
+### 核心类：DataManager ([src/core/data_manager.py](mdc:src/core/data_manager.py))
+
+```python
+class DataManager:
+    """股票数据获取和缓存管理器"""
+    
+    def __init__(self, cache_dir='data/cache'):
+        """初始化数据管理器"""
+        
+    def get_stock_data(self, symbol, start_date, end_date, use_cache=True):
+        """获取股票历史数据（带缓存）"""
+        
+    def get_etf_data(self, symbol, start_date, end_date, use_cache=True):
+        """获取ETF历史数据（带缓存）"""
+        
+    def get_index_data(self, symbol, start_date, end_date, use_cache=True):
+        """获取指数历史数据（带缓存）"""
+        
+    def batch_get_data(self, symbols, start_date, end_date):
+        """批量获取数据"""
+        
+    def update_cache(self, symbol, data_type='stock'):
+        """更新缓存数据"""
+        
+    def clear_cache(self, symbol=None):
+        """清理缓存"""
+```
+
+**设计原则：**
+- 使用akshare作为数据源
+- 实现智能缓存机制，避免重复请求
+- 支持股票、ETF、指数等多种数据类型
+- 提供批量获取功能
+- 异常处理和重试机制
+- 数据格式标准化
+
+## 2. 股票模拟交易类规范
+
+### 基类：TradingSimulator ([src/core/trading_simulator.py](mdc:src/core/trading_simulator.py))
+
+```python
+class TradingSimulator:
+    """股票模拟交易基类"""
+    
+    def __init__(self, initial_capital=100000, start_date=None, end_date=None):
+        """初始化交易模拟器"""
+        
+    def initialize_account(self):
+        """初始化账户数据"""
+        
+    def add_stock_data(self, symbol, data):
+        """添加股票数据"""
+        
+    def buy(self, symbol, quantity, price=None, date=None):
+        """买入操作"""
+        
+    def sell(self, symbol, quantity, price=None, date=None):
+        """卖出操作"""
+        
+    def daily_update(self, date):
+        """每日更新账户"""
+        
+    def run_simulation(self):
+        """运行模拟交易"""
+        
+    def get_daily_positions(self):
+        """获取每日持仓情况"""
+        
+    def get_performance_stats(self):
+        """获取统计数据"""
+        
+    def log_transaction(self, transaction_type, symbol, quantity, price, date):
+        """记录交易日志"""
+        
+    def generate_report(self):
+        """生成交易报告"""
+        
+    def plot_performance(self):
+        """绘制收益率图表"""
+```
+
+**关键属性：**
+- `account`: 账户信息（现金、持仓、总资产等）
+- `daily_records`: 每日账户记录
+- `transaction_log`: 交易日志
+- `positions`: 持仓情况
+- `performance_metrics`: 业绩指标
+
+**设计原则：**
+- 继承使用，子类实现具体交易策略
+- 完整的交易日志记录
+- 多维度统计分析
+- 可视化图表生成
+- 支持多种交易费用计算
+
+## 3. 股票分析工具模块规范
+
+### 周期分析器：PeriodAnalyzer ([src/analysis/period_analyzer.py](mdc:src/analysis/period_analyzer.py))
+
+```python
+class PeriodAnalyzer:
+    """周期性分析工具"""
+    
+    def __init__(self, data_manager):
+        """初始化分析器"""
+        
+    def analyze_weekly_returns(self, symbol, start_date, end_date):
+        """分析周涨幅"""
+        
+    def analyze_monthly_returns(self, symbol, start_date, end_date):
+        """分析月涨幅"""
+        
+    def analyze_yearly_returns(self, symbol, start_date, end_date):
+        """分析年涨幅"""
+        
+    def compare_periods(self, symbols, period_type='monthly'):
+        """对比不同股票的周期表现"""
+        
+    def seasonal_analysis(self, symbol, years=5):
+        """季节性分析"""
+        
+    def generate_period_report(self, symbol, periods=['weekly', 'monthly', 'yearly']):
+        """生成周期分析报告"""
+```
+
+### 业绩分析器：PerformanceAnalyzer ([src/analysis/performance_analyzer.py](mdc:src/analysis/performance_analyzer.py))
+
+```python
+class PerformanceAnalyzer:
+    """业绩分析工具"""
+    
+    def calculate_returns(self, data):
+        """计算收益率"""
+        
+    def calculate_volatility(self, returns):
+        """计算波动率"""
+        
+    def calculate_sharpe_ratio(self, returns, risk_free_rate=0.03):
+        """计算夏普比率"""
+        
+    def calculate_max_drawdown(self, returns):
+        """计算最大回撤"""
+        
+    def benchmark_comparison(self, portfolio_returns, benchmark_returns):
+        """基准对比"""
+        
+    def risk_metrics(self, returns):
+        """风险指标计算"""
+```
+
+## 4. 编码规范
+
+### 通用规范
+- 使用中文注释和文档字符串
+- 遵循PEP 8编码风格
+- 类和函数使用英文命名，注释使用中文
+- 所有公共方法必须有文档字符串
+- 错误处理要完整，使用try-except
+
+### 数据处理规范
+- 统一使用pandas DataFrame处理数据
+- 日期格式统一为 'YYYY-MM-DD'
+- 股票代码支持6位数字格式
+- 数据列名使用中文（日期、开盘、收盘、最高、最低、成交量等）
+
+### 缓存规范
+- 缓存文件命名：`{symbol}_{data_type}_{start_date}_{end_date}.xlsx`
+- 缓存目录：`data/cache/`
+- 缓存有效期：1天（可配置）
+- 支持增量更新
+
+### 日志规范
+- 使用Python logging模块
+- 日志级别：DEBUG、INFO、WARNING、ERROR
+- 日志文件：`logs/stock_analysis.log`
+- 交易日志单独记录：`logs/trading_{strategy_name}.log`
+
+### 测试规范
+- 每个核心类都要有对应的测试文件
+- 使用pytest进行单元测试
+- 测试覆盖率要求：> 80%
+- 模拟数据测试，避免频繁请求真实数据
+
+## 5. 使用示例
+
+### 基本数据获取
+```python
+from src.core.data_manager import DataManager
+
+dm = DataManager()
+data = dm.get_stock_data('000001', '2024-01-01', '2024-12-31')
+```
+
+### 模拟交易
+```python
+from src.core.trading_simulator import TradingSimulator
+
+class MyStrategy(TradingSimulator):
+    def run_strategy(self):
+        # 实现具体交易策略
+        pass
+
+simulator = MyStrategy(initial_capital=100000)
+simulator.run_simulation()
+simulator.generate_report()
+```
+
+### 周期分析
+```python
+from src.analysis.period_analyzer import PeriodAnalyzer
+
+analyzer = PeriodAnalyzer(data_manager)
+monthly_returns = analyzer.analyze_monthly_returns('000001', '2023-01-01', '2024-12-31')
+```
+
+## 6. 依赖管理
+
+### 核心依赖
+- akshare: 数据获取
+- pandas: 数据处理
+- numpy: 数值计算
+- matplotlib: 图表绘制
+- seaborn: 统计图表
+- openpyxl: Excel文件处理
+
+### 开发依赖
+- pytest: 单元测试
+- black: 代码格式化
+- flake8: 代码检查
+
+## 7. 配置文件
+
+使用 `config.py` 进行配置管理：
+```python
+# 数据配置
+DATA_SOURCE = 'akshare'
+CACHE_DIR = 'data/cache'
+CACHE_EXPIRY = 24 * 60 * 60  # 24小时
+
+# 交易配置
+DEFAULT_COMMISSION = 0.0003  # 万分之三
+DEFAULT_STAMP_TAX = 0.001    # 千分之一
+
+# 分析配置
+RISK_FREE_RATE = 0.03       # 无风险利率
+BENCHMARK_INDEX = '000300'   # 基准指数
+```
+
+这个规范确保了代码的一致性、可维护性和可扩展性。所有开发都应该遵循这些规范。

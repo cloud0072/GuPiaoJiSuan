@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能评估工作台 - 产品介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 幻灯片容器 */
+        .slides-container {
+            width: 100%;
+        }
+
+        /* 单个页面区块 */
+        .slide {
+            width: 100%;
+            min-height: 50vh;
+            display: block;
+            padding: 50px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            /* border-bottom: 2px solid rgba(255, 255, 255, 0.1); */
+        }
+
+        /* 为不同区块添加不同背景色 */
+        /* .slide:nth-child(odd) {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+        }
+
+        .slide:nth-child(even) {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+        } */
+
+        /* 封面页特殊样式 */
+        .slide.cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* 标题样式 */
+        h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #00d2ff;
+        }
+
+        h3 {
+            font-size: 24px;
+            color: #00d2ff;
+            margin-bottom: 15px;
+        }
+
+        /* 内容样式 */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* 固定导航菜单 */
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 200px;
+        }
+
+        .nav-menu select {
+            width: 100%;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .nav-menu select option {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        /* 滚动提示 */
+        .scroll-hint {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 210, 255, 0.8);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 9999;
+            transition: opacity 0.3s ease;
+        }
+
+        /* 列表样式 */
+        ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00d2ff;
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        th {
+            background: rgba(0, 210, 255, 0.2);
+        }
+
+        .highlight {
+            color: #00d2ff;
+            font-weight: bold;
+        }
+
+        .text-red {
+            color: #ff6b6b;
+        }
+
+        .text-green {
+            color: #51cf66;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slides-container">
+        <!-- 第1页：封面 -->
+        <div class="slide cover" id="cover">
+            <h1>智能评估工作台</h1>
+            <p style="font-size: 28px; color: #ddd; margin-bottom: 10px;">财政绩效评估行业的AI革命</p>
+            <p style="font-size: 20px; color: #aaa;">让每份评估报告都达到专家级水准</p>
+        </div>
+
+        <!-- 第2页：市场背景 -->
+        <div class="slide" id="market-background">
+            <div class="content">
+                <h2>财政绩效评估行业现状</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>政策驱动的千亿市场</h3>
+                        <ul>
+                            <li>2018年《关于全面实施预算绩效管理的意见》出台</li>
+                            <li>要求绩效管理覆盖所有财政资金</li>
+                            <li>明确引入第三方评估机构</li>
+                            <li>全国财政支出规模超26万亿</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>行业发展瓶颈</h3>
+                        <ul>
+                            <li>专业人才稀缺，培养周期长</li>
+                            <li>项目周期长，平均需要30天</li>
+                            <li>质量标准不统一</li>
+                            <li>业务规模扩张受限</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第3页：痛点分析 -->
+        <div class="slide" id="pain-points">
+            <div class="content">
+                <h2>您是否面临这些挑战？</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>🚨 政策合规风险高</h3>
+                        <p>四级政策交叉复杂，更新频繁，引用错误影响权威性</p>
+                        <p style="color: #ff6b6b; margin-top: 10px;">影响：可能导致项目返工</p>
+                    </div>
+                    <div class="card">
+                        <h3>⏰ 项目交付压力大</h3>
+                        <p>单项目需要30天，多项目并行困难，客户要求越来越高</p>
+                        <p style="color: #ff6b6b; margin-top: 10px;">影响：错失市场机会</p>
+                    </div>
+                    <div class="card">
+                        <h3>📚 知识管理混乱</h3>
+                        <p>经验散落各处，优秀案例难以复用，缺乏管理体系</p>
+                        <p style="color: #ff6b6b; margin-top: 10px;">影响：效率提升</p>
+                    </div>
+                    <div class="card">
+                        <h3>👥 人才培养困难</h3>
+                        <p>培养周期超6-9个月，核心经验易流失，成本居高不下</p>
+                        <p style="color: #ff6b6b; margin-top: 10px;">影响：业务扩张受限</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第4页：解决方案 -->
+        <div class="slide" id="solution">
+            <div class="content">
+                <h2>智能评估工作台 - 您的AI评估专家团队</h2>
+                <p style="text-align: center; font-size: 20px; margin-bottom: 30px;">三大核心系统 + AI native = 3倍效率提升</p>
+                <div class="grid">
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">📚</div>
+                        <h3>智能知识库</h3>
+                        <p>300+项目经验智能化<br>秒级匹配最佳案例</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">🤖</div>
+                        <h3>AI评估助手</h3>
+                        <p>24小时专家级咨询<br>实时政策合规检查</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">⚡</div>
+                        <h3>AI agent工程流</h3>
+                        <p>端到端智能评估<br>专家级质量保证</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第5页：智能知识库 -->
+        <div class="slide" id="knowledge-base">
+            <div class="content">
+                <h2>模块一：智能知识库</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>核心功能</h3>
+                        <ul>
+                            <li>项目案例库：300+成功项目经验</li>
+                            <li>政策法规库：四级政策实时更新</li>
+                            <li>价格数据库：历史成本数据分析</li>
+                            <li>风险案例库：避免重复踩坑</li>
+                            <li>评估模板库：标准化报告模板</li>
+                            <li>专家经验库：资深专家判断逻辑</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>应用效果</h3>
+                        <p><span class="text-red">传统方式</span>：翻阅文件3-7天</p>
+                        <p><span class="text-green">智能知识库</span>：</p>
+                        <ul>
+                            <li>秒级匹配相似案例</li>
+                            <li>自动提取评估要点</li>
+                            <li>推送相关政策清单</li>
+                            <li>提供价格参考区间</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第6页：AI评估助手 -->
+        <div class="slide" id="ai-assistant">
+            <div class="content">
+                <h2>模块二：AI评估助手</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>五大核心能力</h3>
+                        <ul>
+                            <li>💬 即时专业咨询</li>
+                            <li>📋 政策合规查询</li>
+                            <li>🔢 数据查询分析</li>
+                            <li>📝 报告要点提炼</li>
+                            <li>🎯 个性化指导</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>对话示例</h3>
+                        <p><strong>评估师</strong>：这个环保项目申请800万，我该重点关注哪些？</p>
+                        <p style="margin-top: 10px;"><strong>AI助手</strong>：简单来说，需要看一下几点：</p>
+                        <ul>
+                            <li>同类项目均价：600-900万</li>
+                            <li>单位资质：一级，符合要求</li>
+                            <li>年度额度：未超限</li>
+                        </ul>
+                        <p style="color: #00d2ff; margin-top: 10px;">初步判断：属于同类项目价格区间</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第7页：自动化工作流 -->
+        <div class="slide" id="workflow">
+            <div class="content">
+                <h2>模块三：AI agent工程流</h2>
+                <div class="card">
+                    <h3>五大Agent协同作业</h3>
+                    <div style="margin-top: 20px;">
+                        <div style="margin-bottom: 20px;">
+                            <strong style="color: #00d2ff;">1. 项目分析Agent</strong>
+                            <p>识别项目类型，提取项目模板，生成评估指标</p>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <strong style="color: #00d2ff;">2. 政策核查Agent</strong>
+                            <p>批量检查政策符合性，识别冲突，确保政策使用合理性</p>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <strong style="color: #00d2ff;">3. 项目预算分析Agent</strong>
+                            <p>分析项目预算，对比历史数据，核查财务状况</p>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <strong style="color: #00d2ff;">4. 报告生成Agent</strong>
+                            <p>生成项目报告，确保逻辑完整，整合分析结果</p>
+                        </div>
+                        <div>
+                            <strong style="color: #00d2ff;">5. 质量检查Agent</strong>
+                            <p>模拟专家审核，多维度质检，生成修改建议</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第8页：效果对比 -->
+        <div class="slide" id="comparison">
+            <div class="content">
+                <h2>实施效果对比</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>工作环节</th>
+                            <th>传统方式</th>
+                            <th>使用AI后</th>
+                            <th>效率提升</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>政策梳理</td>
+                            <td class="text-red">2天</td>
+                            <td class="text-green">0.5天</td>
+                            <td class="highlight">4倍</td>
+                        </tr>
+                        <tr>
+                            <td>历史案例研究</td>
+                            <td class="text-red">3天</td>
+                            <td class="text-green">1天</td>
+                            <td class="highlight">3倍</td>
+                        </tr>
+                        <tr>
+                            <td>报告框架搭建</td>
+                            <td class="text-red">1天</td>
+                            <td class="text-green">0.5天</td>
+                            <td class="highlight">2倍</td>
+                        </tr>
+                        <tr>
+                            <td>内容撰写与论证</td>
+                            <td class="text-red">5天</td>
+                            <td class="text-green">3天</td>
+                            <td class="highlight">2倍</td>
+                        </tr>
+                        <tr>
+                            <td>质量检查与修改</td>
+                            <td class="text-red">3天</td>
+                            <td class="text-green">1.5天</td>
+                            <td class="highlight">2倍</td>
+                        </tr>
+                        <tr>
+                            <td>项目组审核</td>
+                            <td class="text-red">2天</td>
+                            <td class="text-green">1天</td>
+                            <td class="highlight">2倍</td>
+                        </tr>
+                        <tr style="background: rgba(0, 210, 255, 0.2);">
+                            <td><strong>总计</strong></td>
+                            <td class="text-red"><strong>16天</strong></td>
+                            <td class="text-green"><strong>8天</strong></td>
+                            <td class="highlight"><strong>2倍</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 第9页：成功案例 -->
+        <div class="slide" id="case-study">
+            <div class="content">
+                <h2>客户成功案例</h2>
+                <div class="card">
+                    <h3>昭元绩效评估</h3>
+                    <div class="grid" style="margin-top: 20px;">
+                        <div>
+                            <h3 style="color: #ff6b6b;">实施前</h3>
+                            <ul>
+                                <li>项目周期：30天</li>
+                                <li>300个项目经验无法利用</li>
+                                <li>新员工培养：6-9个月</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 style="color: #51cf66;">实施后</h3>
+                            <ul>
+                                <li>项目周期：15天</li>
+                                <li>历史经验100%复用</li>
+                                <li>新员工培养：3个月</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p style="text-align: center; margin-top: 30px; font-size: 20px; font-style: italic;">
+                        "智能评估工作台让我们实现了速度与质量的双赢"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第10页：投资回报 -->
+        <div class="slide" id="roi">
+            <div class="content">
+                <h2>投资回报分析</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>💰 直接收益</h3>
+                        <ul>
+                            <li>人力成本降低 50%</li>
+                            <li>项目承接能力提升 3倍</li>
+                            <li>客户满意度大幅提升</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>🚀 战略价值</h3>
+                        <ul>
+                            <li>建立行业竞争壁垒</li>
+                            <li>知识资产永久保存</li>
+                            <li>支撑规模化发展</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第11页：产品优势 -->
+        <div class="slide" id="advantages">
+            <div class="content">
+                <h2>为什么选择我们？</h2>
+                <div class="grid">
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 36px;">🎯</div>
+                        <h3>行业专属</h3>
+                        <p>深度理解财政绩效评估</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 36px;">⚡</div>
+                        <h3>快速部署</h3>
+                        <p>6-8周完成系统部署</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 36px;">🔒</div>
+                        <h3>数据安全</h3>
+                        <p>本地化私有部署</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 36px;">📈</div>
+                        <h3>持续进化</h3>
+                        <p>AI不断学习优化</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 36px;">🛠️</div>
+                        <h3>定制服务</h3>
+                        <p>完美匹配业务流程</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 36px;">🤝</div>
+                        <h3>全程支持</h3>
+                        <p>专业团队保驾护航</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第12页：实施计划 -->
+        <div class="slide" id="implementation">
+            <div class="content">
+                <h2>快速实施计划</h2>
+                <div class="card">
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: #00d2ff;">第1周：需求调研</h3>
+                        <p>深入了解业务流程，分析痛点，定制方案</p>
+                    </div>
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: #00d2ff;">第2-5周：系统研发&部署</h3>
+                        <p>环境搭建，数据迁移，知识库初始化</p>
+                    </div>
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: #00d2ff;">第6周：培训试运行</h3>
+                        <p>全员培训，实际项目测试，问题调整</p>
+                    </div>
+                    <div>
+                        <h3 style="color: #00d2ff;">第7周起：正式上线</h3>
+                        <p>系统投产，持续支持，定期优化</p>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 30px; font-size: 36px; color: #00d2ff;">
+                    45天，让AI成为您的得力助手
+                </p>
+            </div>
+        </div>
+
+        <!-- 第13页：行动号召 -->
+        <div class="slide" id="cta">
+            <div class="content" style="text-align: center;">
+                <h2 style="text-align: center;">立即开启智能评估新时代</h2>
+                <p style="font-size: 20px; margin: 30px 0;">
+                    当您的同行还在为效率和质量苦恼时<br>
+                    <span class="highlight">您已经用AI实现了降维打击</span>
+                </p>
+                <div class="grid" style="max-width: 800px; margin: 40px auto;">
+                    <div class="card">
+                        <div style="font-size: 36px; font-weight: bold; color: #00d2ff;">30天→10天</div>
+                        <p>交付速度领先</p>
+                    </div>
+                    <div class="card">
+                        <div style="font-size: 36px; font-weight: bold; color: #00d2ff;">3倍</div>
+                        <p>业务承载力</p>
+                    </div>
+                    <div class="card">
+                        <div style="font-size: 36px; font-weight: bold; color: #00d2ff;">100%</div>
+                        <p>专家级质量</p>
+                    </div>
+                </div>
+                <button
+                    style="background: linear-gradient(45deg, #00d2ff, #3a7bd5); color: #fff; border: none; padding: 20px 60px; font-size: 24px; border-radius: 50px; cursor: pointer; margin-top: 30px;">
+                    立即预约产品演示
+                </button>
+                <p style="margin-top: 30px; font-size: 20px;">
+                    📞 0371-55577777 | 📧 service@100keji.net
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 固定导航菜单 -->
+    <div class="nav-menu">
+        <select id="navSelect">
+            <option value="cover">封面</option>
+            <option value="market-background">市场背景</option>
+            <option value="pain-points">痛点分析</option>
+            <option value="solution">解决方案</option>
+            <option value="knowledge-base">智能知识库</option>
+            <option value="ai-assistant">AI评估助手</option>
+            <option value="workflow">自动化工作流</option>
+            <option value="comparison">效果对比</option>
+            <option value="case-study">成功案例</option>
+            <option value="roi">投资回报</option>
+            <option value="advantages">产品优势</option>
+            <option value="implementation">实施计划</option>
+            <option value="cta">行动号召</option>
+        </select>
+    </div>
+
+    <!-- 滚动提示 -->
+    <div class="scroll-hint">
+        📖 可以滚动查看所有内容，或使用右上角导航快速跳转
+    </div>
+
+    <script>
+        // 滚动模式的导航功能
+        const navSelect = document.getElementById('navSelect');
+        const scrollHint = document.querySelector('.scroll-hint');
+        
+        // 导航选择器事件
+        navSelect.addEventListener('change', function() {
+            const targetId = this.value;
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+        
+        // 隐藏滚动提示（5秒后）
+        setTimeout(function() {
+            scrollHint.style.opacity = '0';
+            setTimeout(function() {
+                scrollHint.style.display = 'none';
+            }, 300);
+        }, 5000);
+        
+        // 页面滚动时更新导航选择器
+        let ticking = false;
+        
+        function updateNavSelection() {
+            const slides = document.querySelectorAll('.slide');
+            const viewportHeight = window.innerHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            for (let i = 0; i < slides.length; i++) {
+                const slide = slides[i];
+                const slideTop = slide.offsetTop;
+                const slideHeight = slide.offsetHeight;
+                
+                // 检查slide是否在视口中占比最大
+                if (scrollTop >= slideTop - viewportHeight/2 && 
+                    scrollTop < slideTop + slideHeight - viewportHeight/2) {
+                    navSelect.value = slide.id;
+                    break;
+                }
+            }
+            
+            ticking = false;
+        }
+        
+        function onScroll() {
+            if (!ticking) {
+                requestAnimationFrame(updateNavSelection);
+                ticking = true;
+            }
+        }
+        
+        window.addEventListener('scroll', onScroll);
+        
+        console.log('页面已切换为滚动模式，支持导航跳转');
+    </script>
+</body>
+
+</html>

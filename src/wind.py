@@ -1,2 +1,0 @@
-# import WindPy as wp
-
