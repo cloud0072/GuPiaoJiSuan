@@ -5,7 +5,7 @@ import matplotlib.dates as mpd
 import matplotlib.pylab as mpl
 import matplotlib.pyplot as plt
 
-from old.indexes import example_color
+from src_archive.indexes import example_color
 
 mpl.rcParams['font.sans-serif'] = ['FangSong']
 mpl.rcParams['axes.unicode_minus'] = False

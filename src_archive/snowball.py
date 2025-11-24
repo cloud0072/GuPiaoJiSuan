@@ -26,7 +26,7 @@ plt.switch_backend('TkAgg')
 https://github.com/uname-yang/pysnowball、
 
 # 设置token Cookie中的xq_a_token
-ball.set_token("xq_a_toke=638fe55fac624a9f4b79ab777fe1f244e9597baa;u=3376125439;")
+ball.set_token("xq_a_toke=ec639dc38f91dab9802a2b93f9959e5b94195171;u=3376125439;")
 
 # 实时行情
 data = ball.quote_detail('SH600938')
@@ -55,21 +55,7 @@ kline = ball.kline('SH600938', 300)
 income = ball.income(symbol='SH600938', is_annals=1, count=10)
 """
 
-ball.set_token("xq_a_token=9f8778eb9b5bc71d3b50c70b8182e61b758dc5e0;u=3376125439;")
-
-example_symbols = [
-    ('SH510050', '上证50ETF'),
-    ('SH000300', '沪深300'),
-    ('SH511010', '国债ETF'),
-    ('SH512100', '中证1000ETF'),
-    ('SH512890', '红利低波ETF',),
-    ('SH513630', '港股红利指数ETF'),
-    ('SH515080', '中证红利ETF',),
-    ('SH515100', '红利低波100ETF'),
-    ('SH563300', '中证2000ETF'),
-    ('SH600938', '中国海油'),
-    ('01810', '小米集团'),
-]
+ball.set_token("xq_a_token=dfbaf87c49ed15ef8b413292f55f89e6f071a2df;u=3376125439;")
 
 message_found = """\n%s(%s) 昨日收盘%s，昨日涨幅%s，近一年涨幅%s，180日均线偏离值%s"""
 
@@ -112,6 +98,7 @@ def download_data(symbols, start_date):
             print(f'download success {symbol}')
     return dfs
 
+
 def get_index_data(symbols, start_date):
     start = datetime.strptime(start_date, '%Y%m%d')
     start_timestamp = start.timestamp() * 1000
@@ -144,7 +131,7 @@ def download_etfs():
     }
     response = requests.get(url, headers=headers)
     data = response.json()
-    
+
     result = []
     # 提取基金列表数据
     if 'data' in data and 'list' in data['data']:
@@ -156,20 +143,20 @@ def download_etfs():
             })
         # 转换为DataFrame
         df = pd.DataFrame(fund_list)
-        
+
         # 保存为CSV文件
         csv_filename = os.path.join(DATA_DIR, f'etf_list_{datetime.now().strftime("%Y%m%d_%H%M%S")}.csv')
         df.to_csv(csv_filename, index=False, encoding='utf-8-sig')
-        
+
         print(f'ETF数据已保存到: {csv_filename}')
         print(f'共获取 {len(fund_list)} 只ETF基金数据')
-        
+
         return result
     else:
         print('获取ETF数据失败，响应格式不符合预期')
         print(f'响应数据: {data}')
         return None
-    
+
 
 def render(symbols, start_date, dfs, avg=180):
     start = datetime.strptime(start_date, '%Y%m%d')
@@ -235,8 +222,8 @@ symbol_list = [
     "SH511010",  # 国债ETF
 ]
 
-# download_data(symbol_list, '20100101')
+download_data(symbol_list, '20100101')
 
 # download_data([symbol[0] for symbol in etfs], '20100101')
 
-download_etfs()
+# download_etfs()
