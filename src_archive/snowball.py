@@ -55,7 +55,7 @@ kline = ball.kline('SH600938', 300)
 income = ball.income(symbol='SH600938', is_annals=1, count=10)
 """
 
-ball.set_token("xq_a_token=dfbaf87c49ed15ef8b413292f55f89e6f071a2df;u=3376125439;")
+ball.set_token("xq_a_token=17dd7da8b73ab5dd6d5bd2ded3f7f07e2c02a7f8;u=3376125439;")
 
 message_found = """\n%s(%s) 昨日收盘%s，昨日涨幅%s，近一年涨幅%s，180日均线偏离值%s"""
 
@@ -204,25 +204,25 @@ symbol_list = [
     'SH510300',  # 沪深300ETF
     'SH510500',  # 中证500ETF
     'SH512100',  # 中证1000ETF
-    'SH563300',  # 中证2000ETF
+    # 'SH563300',  # 中证2000ETF
     'SH588000',  # 科创50
     'SZ159915',  # 创业板ETF
-    'SZ159593',  # 中证A50指数ETF
-    'SZ159338',  # 中证A500ETF
-    'SH512760',  # 芯片ETF
-    'SH516160',  # 新能源ETF
-    'SZ159928',  # 消费ETF
-    'SH512800',  # 银行ETF
+    # 'SZ159593',  # 中证A50指数ETF
+    # 'SZ159338',  # 中证A500ETF
+    # 'SH512760',  # 芯片ETF
+    # 'SH516160',  # 新能源ETF
+    # 'SZ159928',  # 消费ETF
+    # 'SH512800',  # 银行ETF
     'SH512890',  # 红利ETF
-    'SH515080',  # 中证红利ETF
-    'SH515100',  # 红利低波100ETF
-    'SH563020',  # 红利低波动ETF
-    'SZ159545',  # 恒生红利低波
-    "SH513630",  # 港股红利指数ETF
+    # 'SH515080',  # 中证红利ETF
+    # 'SH515100',  # 红利低波100ETF
+    # 'SH563020',  # 红利低波动ETF
+    # 'SZ159545',  # 恒生红利低波
+    # "SH513630",  # 港股红利指数ETF
     "SH511010",  # 国债ETF
 ]
 
-download_data(symbol_list, '20100101')
+download_data(symbol_list, '20120101')
 
 # download_data([symbol[0] for symbol in etfs], '20100101')
 

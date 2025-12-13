@@ -44,7 +44,7 @@ def calc(d1, d2):
 
 
 def apply_percent_styles(ws):
-    color_value = 10
+    color_value = 5
     for row in ws.iter_rows(min_row=2, min_col=2):  # 跳过标题行，并从第二列开始
         for cell in row:
             if isinstance(cell.value, (int, float)):
