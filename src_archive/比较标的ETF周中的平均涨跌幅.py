@@ -79,11 +79,28 @@ x = np.arange(len(average_change_per_weekday_stocks.index))  # 柱状图的x坐�
 for i, column in enumerate(average_change_per_weekday_stocks.columns):
     ax.bar(x + i * width, average_change_per_weekday_stocks[column], width, label=column)
 
-plt.title('Average Change Percent by Weekday for Multiple Stocks')
-plt.xlabel('Weekday')
-plt.ylabel('Average Change Percent')
-plt.xticks(x + width, ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'))
-plt.legend(title='Stocks')
+# plt.title('Average Change Percent by Weekday for Multiple Stocks')
+# plt.xlabel('Weekday')
+# plt.ylabel('Average Change Percent')
+# plt.xticks(x + width, ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'))
+# plt.legend(title='Stocks')
+# plt.grid(True)
+# plt.tight_layout()
+# plt.show()
+
+# 设置图表标题
+plt.title('多 ETF 工作日平均涨跌幅对比')
+# 设置 x 轴标签
+plt.xlabel('工作日')
+# 设置 y 轴标签
+plt.ylabel('平均涨跌幅百分比')
+# 设置 x 轴刻度标签为中文
+plt.xticks(x + width, ('星期一', '星期二', '星期三', '星期四', '星期五'))
+# 设置图例标题为中文
+plt.legend(title='ETF 品种')
+# 显示网格
 plt.grid(True)
+# 自动调整布局
 plt.tight_layout()
+# 显示图表
 plt.show()

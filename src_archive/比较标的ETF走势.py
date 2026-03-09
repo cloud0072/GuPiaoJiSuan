@@ -54,12 +54,13 @@ def render_multi(symbols, start_date, end_date=None):
     plt.grid(True)
     filename = f'../output/compare_etf_kline_{start_date}.png'
     plt.savefig(filename, bbox_inches='tight')
+    print("生成完成 %s" % filename)
 
 
 # 要对比的标的列表
 symbol_list = [
-    'SH510050',  # 上证50ETF
-    # 'SH510300',  # 沪深300ETF
+    # 'SH510050',  # 上证50ETF
+    'SH510300',  # 沪深300ETF
     'SH510500',  # 中证500ETF
     # 'SH512100',  # 中证1000ETF
     # 'SH563300',  # 中证2000ETF

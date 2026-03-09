@@ -18,8 +18,8 @@ def calc(d1, d2):
 
 # 要对比的标的列表
 symbol_list = [
-    'SH510050',  # 上证50ETF
-    # 'SH510300',  # 沪深300
+    # 'SH510050',  # 上证50ETF
+    'SH510300',  # 沪深300
     'SH510500',  # 中证500
     # 'SH512100',  # 中证1000
     # 'SH563300',  # 中证2000ETF
@@ -30,8 +30,8 @@ symbol_list = [
 ]
 
 year_range = 5  # 时间
-date_type = 'W'  # 周度
-# date_type = 'ME'  # 月度
+# date_type = 'W'  # 周度
+date_type = 'ME'  # 月度
 # date_type = 'QE'  # 季度
 
 # 获取当前日期并计算5年前的日期

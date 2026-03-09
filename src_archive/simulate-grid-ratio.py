@@ -97,6 +97,7 @@ def read_snowball(codes):
         df['日期Date'] = pd.to_datetime(df['日期Date'], format=date_format)
         df['近5日均线'] = df['收盘Close'].rolling(7).mean()
         df['180天均线'] = df['收盘Close'].rolling(180).mean()
+        df['近一年均线'] = df['收盘Close'].rolling(year_days).mean()
         df['近6月收益率'] = computed_annualized(int(year_days / 2), df['收盘Close'])
         df['近6月5日均线收益率'] = computed_annualized(int(year_days / 2), df['近5日均线'], df['收盘Close'])
         df['近一年收益率'] = computed_annualized(year_days, df['收盘Close'], )
@@ -484,7 +485,7 @@ init_config = {
     # 'symbol': 'SH000852',
     # 'symbol': 'H20269',
     # 'start': '20160101',
-    'start': '20200101',
+    'start': '20210101',
     # 'end': '20250101',
     'init_money': 100_0000_0000,
     'init_percent': 0.8,
@@ -501,10 +502,11 @@ if __name__ == '__main__':
     # simulate_render(grid_step=12, grid_ratio=27, deal_type=5, symbol='SH000300')  # 8.15
     # simulate_render(grid_step=40, grid_ratio=40, deal_type=5, symbol='SH000300')  # 10.17
     # simulate_render(grid_step=25, grid_ratio=12, deal_type=5, symbol='SH000905')  # 8.73
+    simulate_render(grid_step=5, grid_ratio=10, deal_type=5, symbol='SH510500')  #
     # simulate_render(grid_step=21, grid_ratio=12, deal_type=6, symbol='SH000300')  # 6.65
     # simulate_render(grid_step=43, grid_ratio=38, deal_type=1, symbol='SH510050')  # 8.06 29.22
     # simulate_render(grid_step=30, grid_ratio=30, deal_type=1, symbol='SH510050')  # 7.39 38.11
     # simulate_range((15, 25), (15, 25), 1)  # type 5
     # simulate_range((1, 40), (1, 40), 2)  # type 6
 
-    simulate_render(grid_step=20, grid_ratio=5, deal_type=5, symbol='SZ002354')  # 7.76
+    # simulate_render(grid_step=20, grid_ratio=5, deal_type=5, symbol='SZ002354')  # 7.76

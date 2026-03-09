@@ -55,7 +55,7 @@ kline = ball.kline('SH600938', 300)
 income = ball.income(symbol='SH600938', is_annals=1, count=10)
 """
 
-ball.set_token("xq_a_token=17dd7da8b73ab5dd6d5bd2ded3f7f07e2c02a7f8;u=3376125439;")
+ball.set_token("xq_a_token=9ea3f2b133e94175b383e9fa9271125c80b1fcb3;u=3376125439;")
 
 message_found = """\n%s(%s) 昨日收盘%s，昨日涨幅%s，近一年涨幅%s，180日均线偏离值%s"""
 

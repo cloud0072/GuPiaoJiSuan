@@ -1,3 +1,6 @@
+"""
+统计标的ETF月度涨幅，根据每年每月做交叉表比较
+"""
 from datetime import datetime
 
 import numpy as np
@@ -20,7 +23,7 @@ pd.set_option('display.max_columns', None)  # 显示所有列
 
 # 要对比的标的列表
 symbol_list = [
-    'SH510050',  # 上证50
+    # 'SH510050',  # 上证50
     'SH510300',  # 沪深300
     'SH510500',  # 中证500
     # 'SH512100',  # 中证1000
@@ -116,7 +119,7 @@ def calc_month_percent():
 
     # 保存修改后的工作簿
     wb.save(output_path)
-
+    print("生成完成 %s" % output_path)
 
 # 范围差
 def calc_month_range():
@@ -162,6 +165,7 @@ def calc_month_range():
 
     # 保存修改后的工作簿
     wb.save(output_path)
+    print("生成完成 %s" % output_path)
 
 
 # =SUM(B2:B14)/12

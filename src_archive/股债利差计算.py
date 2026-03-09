@@ -1,7 +1,6 @@
 """
 股债利差计算
 """
-
 import requests
 import time
 import os
@@ -49,7 +48,7 @@ def fetch_all_bond_yield_data():
     all_dataframes = []
 
     # 循环获取过去10年的数据
-    for i in range(11):
+    for i in range(15):
         year = current_year - i
         start_date = f"{year}-01-01"
         end_date = f"{year}-12-31"
@@ -116,10 +115,7 @@ def fetch_index_pe_data(index_code, token="5f77818651b8764f26f4f08847072a32"):
     """
     # 构造API URL
     url = f"https://legulegu.com/api/stockdata/index-basic-pe?indexCode={index_code}&token={token}"
-    params = {
-        # "indexCode": index_code,
-        # "token": token
-    }
+    params = {}
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36",
         "Cookie": "acw_tc=0bdd343e17656124429147602ed610ddbd1ca2d9247920822a984ccffc8100; LAAA=e0954b09-8c0c-43e3-b2d3-f27e04b99872; JSESSIONID=473B6A0A99D6D09397BF8B116F141ECB"
@@ -144,7 +140,8 @@ def fetch_index_pe_data(index_code, token="5f77818651b8764f26f4f08847072a32"):
         # 提取所需字段
         extracted_data = []
         for item in data:
-            # 保留毫秒级时间戳
+            # print('提取数据: ' + str(item))
+            # 保留毫秒级时间戳·
             timestamp = item.get('date')
             add_ttm_pe = item.get('addTtmPe')
             add_lyr_pe = item.get('addLyrPe')
@@ -165,7 +162,7 @@ def fetch_index_pe_data(index_code, token="5f77818651b8764f26f4f08847072a32"):
         df = pd.DataFrame(extracted_data)
 
         # 按日期排序
-        df = df.sort_values('date')
+        # df = df.sort_values('date')
 
         # 生成文件名
         filename = f"../output/index_pe_{index_code.replace('.', '_')}.xlsx"
@@ -196,14 +193,11 @@ def calculate_equity_bond_spread():
         pe_col = '滚动市盈率'
 
         index_df = pd.read_excel('../data/download_SH510300.xlsx')
-
-        # 读取沪深300 PE数据
         pe_df = pd.read_excel('../output/index_pe_000300_SH.xlsx')
-        print(f"PE数据加载完成，共 {len(pe_df)} 条记录")
+        # index_df = pd.read_excel('../data/download_SH510500.xlsx')
+        # pe_df = pd.read_excel('../output/index_pe_000905_SH.xlsx')
 
-        # 读取国债收益率数据
         bond_df = pd.read_excel('../output/bond_yield_10years.xlsx')
-        print(f"国债收益率数据加载完成，共 {len(bond_df)} 条记录")
 
         index_df[date_col] = pd.to_datetime(index_df['日期Date'], format='%Y%m%d')
         pe_df[date_col] = pd.to_datetime(pe_df[date_col], errors='coerce')
@@ -274,30 +268,29 @@ def create_equity_bond_spread_chart(excel_file_path='../output/equity_bond_sprea
         df = df.sort_values('日期')
 
         # 创建图表和轴
-        fig, ax1 = plt.subplots(figsize=(12, 6))
+        fig, ax1 = plt.subplots(figsize=(12, 5))
 
         # 绘制10年期国债收益率（左轴）
-        # line1 = ax1.plot(df['日期'], df['10年期国债收益率'],
-        #                  color='blue', linewidth=1.5, label='10年期国债收益率')
-        # ax1.set_ylabel('10年期国债收益率', color='blue')
-        # ax1.tick_params(axis='y', labelcolor='blue')
+        line1 = ax1.plot(df['日期'], df['10年期国债收益率'],
+                         color='darkblue', linewidth=1.5, label='10年期国债收益率')
+        ax1.set_ylabel('10年期国债收益率', color='blue')
+        ax1.tick_params(axis='y', labelcolor='blue')
 
         # 绘制股债利差（左轴）
-        line2 = ax1.plot(df['日期'], df['股债利差'],
-                         color='red', linewidth=1.5, label='股债利差')
+        line2 = ax1.plot(df['日期'], df['股债利差'],  '--', color='blue', linewidth=1.5, label='股债利差')
         ax1.set_ylabel('股债利差', color='black')
 
         # 创建右轴绘制滚动市盈率
         # ax2 = ax1.twinx()
         # line3 = ax2.plot(df['日期'], df['滚动市盈率'],
-        #                  color='green', linewidth=1.5, label='滚动市盈率')
-        # ax2.set_ylabel('滚动市盈率', color='green')
-        # ax2.tick_params(axis='y', labelcolor='green')
+        #                  color='blue', linewidth=1.5, label='滚动市盈率')
+        # ax2.set_ylabel('滚动市盈率')
+        # ax2.tick_params(axis='y')
 
         ax2 = ax1.twinx()
-        line4 = ax2.plot(df['日期'], df['收盘Close'], color='green', linewidth=1.5, label='沪深300ETF')
-        ax2.set_ylabel('沪深300ETF', color='green')
-        ax2.tick_params(axis='y', labelcolor='green')
+        line4 = ax2.plot(df['日期'], df['收盘Close'], color='red', linewidth=1.5, label='沪深300ETF')
+        ax2.set_ylabel('沪深300ETF')
+        ax2.tick_params(axis='y')
 
         # 添加水平参考线（20%, 40%, 60%, 80%分位数）
         percentiles = [20, 40, 60, 80]
@@ -330,7 +323,7 @@ def create_equity_bond_spread_chart(excel_file_path='../output/equity_bond_sprea
 
         # 保存图表
         output_image = '../output/equity_bond_spread_chart.png'
-        plt.savefig(output_image, dpi=240, bbox_inches='tight')
+        plt.savefig(output_image, dpi=300, bbox_inches='tight')
         # plt.show()
 
         print(f"图表已保存至: {output_image}")
@@ -348,9 +341,9 @@ if __name__ == "__main__":
     """
     示例：获取沪深300指数PE数据 乐咕乐股网 https://legulegu.com/stockdata/hs300-ttm-lyr
     """
-    #     index_code = "000300.SH"
-    #     token = "5f77818651b8764f26f4f08847072a32"
-    #     fetch_index_pe_data(index_code, token)
+    # index_code = "000905.SH"
+    # token = "5f77818651b8764f26f4f08847072a32"
+    # fetch_index_pe_data(index_code, token)
     #     fetch_all_bond_yield_data()
     calculate_equity_bond_spread()
     create_equity_bond_spread_chart()

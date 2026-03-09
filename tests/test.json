@@ -1,0 +1,108 @@
+{
+  "errcode": 0,
+  "errmsg": "ok",
+  "order": {
+    "order_id": "3732971493427386880",
+    "create_time": 1765766343,
+    "update_time": 1765766352,
+    "status": 20,
+    "order_detail": {
+      "product_infos": [
+        {
+          "product_id": "10000156130824",
+          "sku_id": "2627093418",
+          "thumb_img": "https://wst.wxapp.tc.qq.com/161/20304/snscosdownload/SH/reserved/6708c4e600058695095b67b9cf84bc1e000000a000004f50",
+          "sale_price": 500,
+          "sku_cnt": 1,
+          "title": "企业全域获客体系培训",
+          "on_aftersale_sku_cnt": 0,
+          "finish_aftersale_sku_cnt": 0,
+          "sku_code": "",
+          "market_price": 500,
+          "sku_attrs": [
+            {
+              "attr_key": "课程分类",
+              "attr_value": "全域获客"
+            }
+          ],
+          "real_price": 500,
+          "estimate_price": 500,
+          "out_warehouse_id": "",
+          "sku_deliver_info": {
+            "stock_type": 0
+          },
+          "extra_service": {
+            "seven_day_return": 0,
+            "freight_insurance": 0
+          },
+          "voucher_list": [],
+          "order_product_coupon_info_list": [],
+          "package_sku_list": [],
+          "delivery_deadline": 1765939151,
+          "merchant_discounted_price": 0,
+          "finder_discounted_price": 0,
+          "product_unique_id": "3732971493427386880_001",
+          "is_flash_sale": "False"
+        }
+      ],
+      "pay_info": {
+        "payment_method": 1,
+        "prepay_id": "up_wx15103904601149026c7bf7dcc018130001",
+        "prepay_time": 1765766344,
+        "pay_time": 1765766351,
+        "transaction_id": "4348502288202512157687080393"
+      },
+      "price_info": {
+        "product_price": 500,
+        "order_price": 500,
+        "freight": 0,
+        "original_order_price": 500,
+        "estimate_product_price": 500,
+        "merchant_receieve_price": 500,
+        "merchant_discounted_price": 0,
+        "finder_discounted_price": 0
+      },
+      "delivery_info": {
+        "address_info": {
+          "user_name": "",
+          "postal_code": "",
+          "province_name": "",
+          "city_name": "",
+          "county_name": "",
+          "detail_info": "****",
+          "national_code": "",
+          "tel_number": "",
+          "house_number": "",
+          "virtual_order_tel_number": "18638731263",
+          "use_tel_number": 0,
+          "hash_code": ""
+        },
+        "delivery_product_info": [],
+        "ship_done_time": 0,
+        "deliver_method": 1,
+        "ewaybill_order_code": "ofaAYb3-qAgDcKesaNplTUZkjyG0gJ27efqtxC0otmJCd_qbOwI2SSUiwRbdlGtUiUnjs45H-WVg",
+        "predict_delivery_time": 1765939151,
+        "delivery_time_type": 1
+      },
+      "ext_info": {
+        "customer_notes": "",
+        "merchant_notes": "",
+        "order_scene": 1,
+        "commission_handling_progress": 1
+      },
+      "commission_infos": [],
+      "settle_info": {
+        "predict_commission_fee": 10
+      },
+      "sku_sharer_infos": [],
+      "source_infos": []
+    },
+    "aftersale_detail": {
+      "aftersale_order_list": [],
+      "on_aftersale_order_cnt": 0
+    },
+    "openid": "oPzci7Xr-QZngxEbamLe8TxdXb_Q",
+    "unionid": "omrVG6UjLZvZ7vHLr2kfuZiSYkQM",
+    "is_flash_sale_order": "False"
+  }
+}
